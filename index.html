@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coraline | O Portal</title>
-  
+  <title>Coraline | O Convite</title>
   <link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="bgCanvas"></canvas>
+
+  
+  <canvas id="bgCanvas"></canvas>
+
   <header>
     <div class="logo">Júlia</div>
-    <button class="key-toggle" id="worldToggle">
+    <button type="button" class="key-toggle" id="worldToggle">
       🗝️ <span id="toggleText">Entrar no Outro Mundo</span>
     </button>
   </header>
@@ -31,11 +32,40 @@
         No outro mundo, tudo é melhor. A comida é mais gostosa, o jardim é mais bonito... eles só querem uma coisinha em troca.
       </p>
     </div>
+
+    <!-- Seção do Convite Interativo -->
+    <section class="invite-box" id="inviteBox">
+      <button type="button" class="key-toggle open-invite-btn" id="openInviteBtn">
+        🚪 Abrir a pequena porta
+      </button>
+
+      <div class="invite-panel" id="invitePanel" hidden>
+        <p class="invite-tag">Sem botões nos olhos. Só um convite real.</p>
+        <h2>Topa sair comigo?</h2>
+        <div class="invite-details">
+          <p><strong>Quando:</strong> <span id="inviteWhen">A combinar</span></p>
+          <p><strong>Onde:</strong> <span id="inviteWhere">Parkshopping 
+          </span></p>
+          <p><strong>A troca:</strong> <span id="inviteDeal">eu pago o lanche, você leva a sua companhia e o tarot 🌹👑.</span></p>
+        </div>
+
+        <div class="invite-actions">
+          <a class="btn-yes" id="yesLink" href="#" target="_blank" rel="noopener">Com certeza ✨</a>
+          <button type="button" class="btn-alt" id="altBtn">Outro dia?</button>
+        </div>
+
+        <p class="invite-feedback" id="inviteFeedback" aria-live="polite"></p>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p>Cuidado com o que você deseja. 🐈‍⬛</p>
+    <p class="footer-note">
+      <span>Cuidado com o que você deseja.</span>
+      <img src="cat-coraline.png" alt="O Gato de Coraline" class="cat-icon">
+    </p>
   </footer>
+
   <script src="script.js"></script>
 </body>
 </html>

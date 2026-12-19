@@ -1,3 +1,14 @@
+
+const CONFIG = {
+  whatsappNumber: '5561991518924', // DDI + DDD + número (apenas dígitos)
+  when: 'A combinar',
+  where: 'Parkshopping',
+  deal: 'eu pago o lanche, você leva a sua companhia e o tarot 🌹👑.',
+  yesMessage: 'Eu abri a pequena porta! Topo o encontro sim 😊',
+  altMessage: 'Sem problemas! A chave continua guardada — me manda o dia que ficar melhor pra você. 🗝️'
+};
+
+/* --- ELEMENTOS DA PÁGINA --- */
 const toggleBtn = document.getElementById('worldToggle');
 const toggleText = document.getElementById('toggleText');
 const mainTitle = document.getElementById('mainTitle');
@@ -5,17 +16,28 @@ const mainDesc = document.getElementById('mainDesc');
 const cardTitle = document.getElementById('cardTitle');
 const body = document.body;
 
-// Variável para controlar qual efeito está ativo
+const openInviteBtn = document.getElementById('openInviteBtn');
+const invitePanel = document.getElementById('invitePanel');
+const yesLink = document.getElementById('yesLink');
+const altBtn = document.getElementById('altBtn');
+const inviteFeedback = document.getElementById('inviteFeedback');
+
+// Preenche os detalhes do convite
+document.getElementById('inviteWhen').textContent = CONFIG.when;
+document.getElementById('inviteWhere').textContent = CONFIG.where;
+document.getElementById('inviteDeal').textContent = CONFIG.deal;
+yesLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.yesMessage)}`;
+
 let isOtherWorld = false;
 
-toggleBtn.addEventListener('click', () => {
-  body.classList.toggle('other-world');
-  isOtherWorld = body.classList.contains('other-world');
+function setWorld(otherWorld) {
+  isOtherWorld = otherWorld;
+  body.classList.toggle('other-world', isOtherWorld);
 
   if (isOtherWorld) {
     toggleText.textContent = 'Voltar ao Mundo Real';
     mainTitle.textContent = 'Bem-vinda ao Lar';
-    mainDesc.textContent = 'Aqui a chuva não cai, as estrelas brilham mais forte e sua Outra Mãe preparou o seu jantar favorito. Você nunca mais vai querer ir embora.';
+    mainDesc.textContent = 'Aqui a chuva não cai, as estrelas brilham mais forte e um convite especial estava te esperando do outro lado da porta.';
     cardTitle.textContent = 'Os botões são pretos...';
   } else {
     toggleText.textContent = 'Entrar no Outro Mundo';
@@ -24,8 +46,32 @@ toggleBtn.addEventListener('click', () => {
     cardTitle.textContent = 'Você tem certeza?';
   }
 
-  // Recria as partículas para o novo mundo
   initParticles();
+}
+
+toggleBtn.addEventListener('click', () => {
+  setWorld(!isOtherWorld);
+});
+
+// Abre/fecha o convite e leva ela para o Outro Mundo
+openInviteBtn.addEventListener('click', () => {
+  const isOpening = invitePanel.hidden;
+  invitePanel.hidden = !isOpening;
+  openInviteBtn.textContent = isOpening ? '🚪 Fechar a porta' : '🚪 Abrir a pequena porta';
+
+  if (isOpening && !isOtherWorld) {
+    setWorld(true);
+  }
+});
+
+// Mensagem ao clicar em "Outro dia?"
+altBtn.addEventListener('click', () => {
+  inviteFeedback.textContent = CONFIG.altMessage;
+});
+
+// Feedback ao clicar em "Com certeza"
+yesLink.addEventListener('click', () => {
+  inviteFeedback.textContent = 'Abrindo a mensagem... o gato preto aprovou! 🐈‍⬛';
 });
 
 /* --- ANIMAÇÃO DE FUNDO (CHUVA E VAGA-LUMES) --- */
@@ -44,14 +90,12 @@ window.addEventListener('resize', () => {
   initParticles();
 });
 
-// Cria as gotas ou os vaga-lumes dependendo do mundo
 function initParticles() {
   particles = [];
-  const count = isOtherWorld ? 55 : 100; // Mais gotas de chuva, menos vaga-lumes
+  const count = isOtherWorld ? 55 : 100;
 
   for (let i = 0; i < count; i++) {
     if (isOtherWorld) {
-      // Propriedades dos Vaga-lumes
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -60,11 +104,9 @@ function initParticles() {
         speedY: (Math.random() - 0.5) * 0.6,
         alpha: Math.random(),
         alphaSpeed: (Math.random() * 0.02) + 0.005,
-        // Alterna entre azul néon e amarelo/dourado mágico
-        color: Math.random() > 0.4 ? '0, 181, 216' : '246, 224, 94' 
+        color: Math.random() > 0.4 ? '0, 181, 216' : '246, 224, 94'
       });
     } else {
-      // Propriedades da Chuva
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -79,19 +121,16 @@ function initParticles() {
 function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  for (let p of particles) {
+  for (const p of particles) {
     if (isOtherWorld) {
-      // Desenha os Vaga-lumes
       p.x += p.speedX;
       p.y += p.speedY;
       p.alpha += p.alphaSpeed;
 
-      // Efeito de piscar (fade in / fade out)
       if (p.alpha <= 0 || p.alpha >= 1) {
         p.alphaSpeed = -p.alphaSpeed;
       }
 
-      // Mantém dentro da tela
       if (p.x < 0) p.x = canvas.width;
       if (p.x > canvas.width) p.x = 0;
       if (p.y < 0) p.y = canvas.height;
@@ -103,13 +142,11 @@ function animate() {
       ctx.shadowBlur = 12;
       ctx.shadowColor = `rgb(${p.color})`;
       ctx.fill();
-      ctx.shadowBlur = 0; // Reseta para não afetar outros desenhos
+      ctx.shadowBlur = 0;
     } else {
-      // Desenha a Chuva
       p.y += p.speedY;
-      p.x -= 1.2; // Leve inclinação pelo vento
+      p.x -= 1.2;
 
-      // Quando a gota sai da tela, volta pro topo
       if (p.y > canvas.height) {
         p.y = -p.length;
         p.x = Math.random() * canvas.width + 50;
@@ -127,7 +164,6 @@ function animate() {
   requestAnimationFrame(animate);
 }
 
-// Inicia tudo
 resizeCanvas();
 initParticles();
 animate();
