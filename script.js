@@ -64,7 +64,7 @@ openInviteBtn.addEventListener('click', () => {
   }
 });
 
-// Mensagem ao clicar em "Outro dia?"
+// Mensagem ao clicar em "Outro lugar?"
 altBtn.addEventListener('click', () => {
   inviteFeedback.textContent = CONFIG.altMessage;
 });
