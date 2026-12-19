@@ -5,7 +5,7 @@ const CONFIG = {
   where: 'Parkshopping',
   deal: 'eu pago o lanche, você leva a sua companhia e o tarot 🌹👑.',
   yesMessage: 'Eu abri a pequena porta! Topo o encontro sim 😊',
-  altMessage: 'Sem problemas! A chave continua guardada — me manda o dia que ficar melhor pra você. 🗝️'
+  altMessage: 'Sem problemas! A chave continua guardada — me manda o lugar que ficar melhor pra você. 🗝️'
 };
 
 /* --- ELEMENTOS DA PÁGINA --- */
